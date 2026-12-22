@@ -26,7 +26,7 @@ textarea{width:100%;min-height:90px}.pill{display:inline-block;background:#26315
  <div class="controls"><label>Bot A <select id="botA"></select></label><label>Bot B <select id="botB"></select></label>
  <label>Seed <input id="seed" value="42" size="8"></label><button id="newDuel">New duel</button>
  <button id="back">◀ Step back</button><button id="play">▶ Play</button><button id="step">Step ▶</button><button id="finish">Finish ⏭</button>
- <span class="muted" id="progress"></span></div>
+ <span class="muted" id="progress"></span><span class="muted">Keys: → step · ← back · Space play/pause</span></div>
  <div class="grid"><div class="card" id="cardA"></div><div class="card" id="cardB"></div></div>
  <div class="card" style="margin-top:14px"><b id="orderTitle">Order</b> <span class="muted" id="orderWhy"></span>
  <div class="scroll"><table><thead><tr><th>Leg</th><th>#</th><th>Size</th><th>Ceiling</th><th>Bid A</th><th>Bid B</th><th>Winner</th><th>Profit</th><th>Capacity A/B</th><th>Score A–B</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
@@ -194,6 +194,9 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.datase
 fillPickers();$('botA').value='Taktik';$('botB').value='Sprint';$('rBotA').value='Taktik';$('rBotB').value='Sprint';
 $('cmpX').value='Sprint';$('cmpY').value='Sprint v2';newDuel();renderLeaderboard();runCompare();
 replay=runDuel('Taktik','Sprint','42');renderReplay();
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
+ if(e.key==='ArrowRight')$('step').click();else if(e.key==='ArrowLeft')$('back').click();
+ else if(e.key===' '){e.preventDefault();$('play').click()}});
 const shot=new URLSearchParams(location.search).get('shot');
 if(shot==='arena'){shown=37;renderArena();show('arena')}
 else if(shot==='replay'){$('rRange').value=23;show('replay');renderReplay()}
